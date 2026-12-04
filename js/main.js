@@ -3,15 +3,16 @@
   const stars = n => `<span class="stars" aria-label="${n} out of 5 stars">${Array.from({length:5},(_,i)=>`<span class="${i<n?'on':''}">${icon('star')}</span>`).join('')}</span>`;
   const card = p => `<article class="card"><a class="card-img" href="product.html?id=${p.id}" style="--tint:${p.tint}"><img src="${p.image}" alt="${p.name}" loading="lazy"></a>
     <div class="card-body"><h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
-    <div class="rating">${stars(p.rating)}<span>${p.rating}.0 (${p.reviews})</span></div>
-    <div class="card-foot"><span class="price">${money(p.price)}</span><button class="btn btn-sm" data-add="${p.id}">${icon('cart')}Add</button></div></div></article>`;
+    <div class="rating">${stars(p.rating)}<span>${p.rating}.0</span></div>
+    <div class="card-foot"><span class="price">${money(p.price)}</span><button class="btn btn-sm" data-add="${p.id}">${icon('cart')}Add to cart</button></div></div></article>`;
 
   function layout() {
     document.body.insertAdjacentHTML('afterbegin', `
     
     <header class="site-header"><div class="wrap nav">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">${icon('menu')}</button>
       <a class="logo" href="index.html">
-    <img src="images/logo.png" alt="Logo" class="logo-img"></a>
+    <img src="images/logo.png" alt="" class="logo-img"><span class="wm">Lorsen <b>Water</b></span></a>
       <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#shop">Shop</a><a href="index.html#offers">Offers</a></nav>
       <button class="cart-btn" id="cartBtn" aria-label="Open cart">${icon('cart')}<span class="badge" id="cartCount">0</span></button>
     </div></header>
@@ -19,13 +20,13 @@
     <aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
       <div class="drawer-head"><h2>Your cart</h2><button class="icon-btn" id="cartClose" aria-label="Close cart">${icon('close')}</button></div>
       <div class="drawer-body" id="drawerBody"></div>
-      <div class="drawer-foot"><div class="row"><span>Subtotal</span><strong id="drawerTotal">$0.00</strong></div>
+      <div class="drawer-foot"><div class="row"><span>Subtotal</span><strong id="drawerTotal">$0</strong></div>
       <a class="btn btn-block" id="checkoutBtn" href="pay.html">${icon('lock')}Checkout</a></div>
     </aside>`);
     document.body.insertAdjacentHTML('beforeend', `<footer class="site-footer"><div class="wrap foot">
       <a class="logo" href="index.html">
-    <img src="images/logox.png" alt="Logo" class="logo-img"></a>
-      <p>Clean, refreshing water in five signature bottles.</p><small>&copy; ${new Date().getFullYear()} Lorsen Water. All rights reserved.</small></div></footer>`);
+    <img src="images/logox.png" alt="" class="logo-img"><span class="wm">Lorsen <b>Water</b></span></a>
+      <p>Five signature waters, filtered with care.</p><small>&copy; ${new Date().getFullYear()} Lorsen Water. All rights reserved.</small></div></footer>`);
   }
 
   const openCart = o => { $('#drawer').classList.toggle('open', o); $('#overlay').classList.toggle('open', o); $('#drawer').setAttribute('aria-hidden', !o); };
@@ -52,7 +53,7 @@
     document.title = p.name + ' | Lorsen Water';
     root.innerHTML = `<div class="pd-img" style="--tint:${p.tint}"><img src="${p.image}" alt="${p.name}"></div>
     <div class="pd-info"><a class="back" href="index.html#shop">${icon('back')}All products</a>
-      <h1>${p.name}</h1><div class="rating">${stars(p.rating)}<span>${p.rating}.0 (${p.reviews} reviews)</span></div>
+      <h1>${p.name}</h1><div class="rating">${stars(p.rating)}<span>${p.rating}.0</span></div>
       <p class="pd-price">${money(p.price)} <small>/ ${p.size}</small></p><p class="lead">${p.tagline}</p><p>${p.desc}</p>
       <div class="buy"><div class="qty"><button id="qMinus" aria-label="Decrease">${icon('minus')}</button><span id="qVal">1</span><button id="qPlus" aria-label="Increase">${icon('plus')}</button></div>
         <button class="btn" id="addBtn">${icon('cart')}Add to cart</button><button class="btn btn-gold" id="buyBtn">Buy now</button></div>
@@ -67,9 +68,9 @@
 
   function pay() {
     const draw = () => {
-      const items = Cart.items(), sub = Cart.total(), ship = items.length && sub < 30 ? 3 : 0;
+      const items = Cart.items(), sub = Cart.total(), ship = 0;
       $('#summary').innerHTML = items.length ? items.map(p => `<div class="sum-line"><img src="${p.image}" alt="" style="background:${p.tint}"><span>${p.name} <small>&times; ${p.qty}</small></span><strong>${money(p.price * p.qty)}</strong></div>`).join('') +
-        `<div class="row"><span>Subtotal</span><span>${money(sub)}</span></div><div class="row"><span>Delivery</span><span>${ship ? money(ship) : 'Free'}</span></div><div class="row total"><span>Total</span><strong>${money(sub + ship)}</strong></div>`
+        `<div class="row"><span>Subtotal</span><span>${money(sub)}</span></div><div class="row"><span>Delivery</span><span>Complimentary</span></div><div class="row total"><span>Total</span><strong>${money(sub + ship)}</strong></div>`
         : `<div class="empty">${icon('cart')}<p>Your cart is empty.</p><a class="btn btn-sm" href="index.html#shop">Browse products</a></div>`;
     };
     draw(); window.addEventListener('cart:change', draw);
@@ -83,6 +84,8 @@
     window.addEventListener('cart:change', renderCart);
     document.addEventListener('click', e => {
       const t = e.target.closest('button, a, .overlay'); if (!t) return;
+      if (t.id === 'menuBtn') { const h = $('.site-header'); h.classList.toggle('menu-open'); t.setAttribute('aria-expanded', h.classList.contains('menu-open')); }
+      else if (t.closest('nav')) $('.site-header').classList.remove('menu-open');
       if (t.id === 'cartBtn') openCart(true);
       if (t.id === 'cartClose' || t.id === 'overlay') openCart(false);
       if (t.dataset.add) { Cart.add(t.dataset.add, 1); openCart(true); }

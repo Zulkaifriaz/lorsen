@@ -9,4 +9,4 @@ const Cart = {
   count(){ return this.items().reduce((a,x)=>a+x.qty,0); },
   total(){ return this.items().reduce((a,x)=>a+x.qty*x.price,0); }
 };
-const money = n => '$' + n.toFixed(2);
+const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });

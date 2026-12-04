@@ -13,6 +13,7 @@ const ICONS = {
   paypal:'<path d="M7 21l2-14h6a4 4 0 0 1 0 8h-4"/><path d="M5 17l1.5-10"/>',
   cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M5.5 9.5v5M18.5 9.5v5"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>', back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>'
 };
 function icon(n, cls = '') {
