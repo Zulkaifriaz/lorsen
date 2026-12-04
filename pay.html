@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="icon" href="images/logo.png"><title>Checkout | Lorsen Water</title></head>
+<body data-page="pay"><main class="wrap section"><a class="back" href="index.html#shop"><span data-icon="back"></span>Continue shopping</a><h1 class="h-page">Checkout</h1>
+<form class="pay" id="payForm"><div class="pay-main">
+<section class="panel"><h2>Delivery address</h2><div class="fields">
+<label>Full name<input required name="name" autocomplete="name"></label>
+<label>Phone<input required type="tel" name="phone" autocomplete="tel"></label>
+<label class="full">Email<input required type="email" name="email" autocomplete="email"></label>
+<label class="full">Street address<input required name="address" autocomplete="street-address"></label>
+<label>City<input required name="city" autocomplete="address-level2"></label>
+<label>State / Province<input required name="state" autocomplete="address-level1"></label>
+<label>Postal code<input required name="zip" autocomplete="postal-code"></label>
+<label>Country<input required name="country" autocomplete="country-name"></label>
+<label class="full">Delivery notes (optional)<textarea name="notes" rows="2"></textarea></label></div></section>
+<section class="panel"><h2>Payment method</h2>
+<div class="method"><span data-icon="cash"></span><div><b>Cash on delivery</b></div></div>
+<div class="method"><span data-icon="paypal"></span><div><b>PayPal</b></div></div>
+<div class="method"><span data-icon="card"></span><div><b>Credit or debit card</b></div></div>
+</section></div>
+<aside class="panel summary"><h2>Order summary</h2><div id="summary"></div>
+<div class="notice" id="payNotice" hidden role="alert"><span data-icon="info"></span>This facility is not available in the listed country</div>
+<button class="btn btn-block" type="submit"><span data-icon="lock"></span>Place order</button></aside></form></main><script src="js/icons.js"></script><script src="js/data.js"></script><script src="js/cart.js"></script><script src="js/main.js"></script></body></html>
